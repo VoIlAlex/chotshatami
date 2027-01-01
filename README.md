@@ -16,3 +16,12 @@ pnpm build    # into build/
 ```
 
 Settings are optional, `.env.example` describes them.
+
+## Docker
+
+nginx serves the build and forwards `/api` to urialt, whose address is `API_UPSTREAM`.
+
+```sh
+cp .env.example .env
+docker compose up -d --build --wait   # http://127.0.0.1:8080
+```

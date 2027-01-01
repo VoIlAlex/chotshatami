@@ -1,0 +1,16 @@
+# The admin panel. It needs a running API (the repository urialt), whose address is API_UPSTREAM. Values come from .env,
+# see .env.example.
+name: chotshatami
+
+services:
+  web:
+    image: ${CHOTSHATAMI_IMAGE:-chotshatami:local}
+    build:
+      context: .
+      args:
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://urielt.by}
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:?set it to the address of the urialt API, see .env.example}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    restart: unless-stopped
