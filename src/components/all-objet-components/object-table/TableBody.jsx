@@ -10,6 +10,7 @@ import {ReactComponent as NoViewLogo} from '../../../asserts/no-view.svg'
 import {ReactComponent as EditLogo} from '../../../asserts/edit.svg'
 import {ReactComponent as DeleteLogo} from '../../../asserts/delete.svg'
 import {ReactComponent as ViewLogo} from '../../../asserts/view.svg'
+import {SITE_URL} from "../../../config";
 import GlobalHook from "../../global-loader/GlobalHook";
 import './table-body.css'
 
@@ -98,7 +99,7 @@ const TableBody = props => {
                             /></p>
                             <p title={'Смотреть на сайте'}>
                                 <ShareLogo className={'tbody-options__option'}
-                                            onClick={() => {window.open(`http://urielt.by/${el.uri}`)}}
+                                            onClick={() => {window.open(`${SITE_URL}/${el.uri}`)}}
                             /></p>
                         </td>
                     </tr>

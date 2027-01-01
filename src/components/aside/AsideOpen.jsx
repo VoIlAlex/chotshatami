@@ -10,6 +10,7 @@ import {ReactComponent as AddCircleWhite} from '../../asserts/add-circle-white.s
 import {ReactComponent as HomeSearchWhite} from '../../asserts/home-search-white.svg'
 import {ReactComponent as HomeSearchBlack} from '../../asserts/home-search-black.svg'
 import {ReactComponent as Options} from '../../asserts/options.svg'
+import {SITE_URL} from "../../config";
 import './aside-open.css'
 
 const AsideOpen = props => {
@@ -21,7 +22,7 @@ const AsideOpen = props => {
                 <Logo className={'logo-aside'} onClick={() => history.push('/all_objects')}/>
             </p>
             <TransparentButton margin={'0 0 42px 0'} onClick={() => {
-                window.open('https://urielt.by/')
+                window.open(`${SITE_URL}/`)
             }}>Просмотр сайта</TransparentButton>
             <AsideButton selected={location == '/all_objects'}>
                 {

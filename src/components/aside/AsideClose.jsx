@@ -10,6 +10,7 @@ import {ReactComponent as HomeSearchWhite} from '../../asserts/home-search-white
 import {ReactComponent as HomeSearchBlack} from '../../asserts/home-search-black.svg'
 import {ReactComponent as ViewSite} from '../../asserts/view-aside.svg'
 import {ReactComponent as Options} from '../../asserts/options.svg'
+import {SITE_URL} from "../../config";
 import './aside-close.css'
 
 const AsideClose= props => {
@@ -20,7 +21,7 @@ const AsideClose= props => {
             <TransparentButton
                 margin={'0 0 42px 0'}
                 width={'60px'}
-                onClick={() => {window.open('https://urielt.by/')}}
+                onClick={() => {window.open(`${SITE_URL}/`)}}
             ><ViewSite /></TransparentButton>
             <AsideButton selected={location == '/all_objects'}>
                 <NavLink to={'/all_objects'}>
