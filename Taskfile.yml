@@ -1,0 +1,51 @@
+version: '3'
+
+dotenv: ['.env']
+
+vars:
+  # Uses the pnpm version from package.json
+  PNPM: corepack pnpm
+
+tasks:
+  default:
+    desc: List the tasks
+    cmd: task --list
+    silent: true
+
+  install:
+    desc: Create .env if it is missing and install the packages exactly as locked
+    cmds:
+      - test -f .env || cp .env.example .env
+      - '{{.PNPM}} install --frozen-lockfile'
+
+  dev:
+    desc: Start the development server on http://localhost:3000, it forwards /api to DEV_API_UPSTREAM
+    cmd: '{{.PNPM}} dev {{.CLI_ARGS}}'
+
+  build:
+    desc: Build the site into build/
+    cmd: '{{.PNPM}} build'
+
+  test:
+    desc: Run the tests
+    cmd: '{{.PNPM}} test'
+
+  lint:
+    desc: Check the code with ESLint
+    cmd: '{{.PNPM}} lint'
+
+  fmt:
+    desc: Fix what ESLint can fix by itself
+    cmd: '{{.PNPM}} lint --fix'
+
+  up:
+    desc: Build the image, start the admin panel and wait until it is healthy
+    cmd: docker compose up -d --build --wait
+
+  down:
+    desc: Stop and remove the container
+    cmd: docker compose down
+
+  logs:
+    desc: Follow the log of nginx
+    cmd: docker compose logs -f --tail=100

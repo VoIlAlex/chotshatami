@@ -5,23 +5,23 @@ the objects. It has no server of its own and calls the API of [urialt](https://g
 
 ## Development
 
-Needs Node.js 24. The pnpm version is in `package.json`, Corepack installs it: `corepack enable`.
+Needs Node.js 24 and [Task](https://taskfile.dev). Corepack installs the pnpm version from `package.json`.
 
 ```sh
-pnpm install
-pnpm dev      # http://localhost:3000, forwards /api to urialt on http://127.0.0.1:5000
-pnpm test
-pnpm lint
-pnpm build    # into build/
+task install   # also creates .env
+task dev       # http://localhost:3000, forwards /api to urialt on http://127.0.0.1:5000
+task test
+task lint
+task build     # into build/
 ```
 
-Settings are optional, `.env.example` describes them.
+`task --list` shows all commands, `.env.example` describes the settings.
 
 ## Docker
 
 nginx serves the build and forwards `/api` to urialt, whose address is `API_UPSTREAM`.
 
 ```sh
-cp .env.example .env
-docker compose up -d --build --wait   # http://127.0.0.1:8080
+task up        # http://127.0.0.1:8080
+task down
 ```
