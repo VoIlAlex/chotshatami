@@ -1,7 +1,8 @@
 import React, {useState} from 'react'
 import {connect} from 'react-redux'
 import { compose }  from 'redux'
-import { Link, withRouter } from 'react-router-dom'
+import {Link} from 'react-router'
+import withRouter from '../../utils/withRouter'
 
 import {signInStartAsync} from "../../redux/user/userActions";
 import FormInput from "../form-input/FormInput";

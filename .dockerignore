@@ -1,0 +1,15 @@
+.git
+.gitignore
+.idea
+.env
+.env.*
+node_modules
+build
+coverage
+Dockerfile
+.dockerignore
+compose*.yaml
+*.md
+src/**/*.test.jsx
+src/setupTests.js
+eslint.config.mjs

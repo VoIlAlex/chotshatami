@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import {connect} from 'react-redux'
 import { compose } from 'redux'
-import { withRouter } from 'react-router-dom'
+import withRouter from '../../../utils/withRouter'
 
 import { filterOptions } from '../../../utils/roomHandler'
 import HeadComponent from "../../head-component/HeadComponent";
@@ -386,5 +386,4 @@ const mapStateToProps = state => ({
 export default compose(
     connect(mapStateToProps),
     withRouter
-)
-(SuburbanSpecifications)
+)(SuburbanSpecifications)

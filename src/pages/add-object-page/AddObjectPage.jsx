@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react'
 import {connect} from 'react-redux'
 import {compose} from 'redux'
-import {withRouter} from 'react-router-dom'
+import withRouter from '../../utils/withRouter'
 
 import {
     specificationsSuburbanState, specificationResidentialState, rentSpecificationState, mainCategoryState,
@@ -49,7 +49,8 @@ const accodance = {
 }
 
 const AddObjectPage = props => {
-    let disabled = !props.location.state
+    const {update, mainCategory: chosenMain, additionalCategory: chosenAdditional} = props.location.state || {}
+    const disabled = !update
     useEffect(() => {
         options.map(el => props.startFetchOptionsAsync(props.token, el))
     }, [props.updateObjectState])
@@ -63,8 +64,8 @@ const AddObjectPage = props => {
         id = props.updateObjectState.id
     }
 
-    const [mainCategory, setMainCategory] = useState(accodance[props.location.mainCategory] || accodance[main] || '')
-    const [additionalCategory, setAdditionalCategory] = useState(accodance[props.location.additionalCategory] || accodance[add] || '')
+    const [mainCategory, setMainCategory] = useState(accodance[chosenMain] || accodance[main] || '')
+    const [additionalCategory, setAdditionalCategory] = useState(accodance[chosenAdditional] || accodance[add] || '')
     const [settlementType, setSettlementType] = useState(props.updateObjectState === null ? '' : props.updateObjectState.town_type)
     const [error, setError] = useState(false)
     const [selectedFile, setSelectedFile] = useState([])

@@ -3,6 +3,7 @@ import React, {useEffect, useState} from 'react'
 import HeadComponent from "../../head-component/HeadComponent";
 import TransparentButton from "../../transparent-button/TransparentButton";
 import FormInput from "../../form-input/FormInput";
+import {SITE_URL} from "../../../config";
 import axios from 'axios'
 import './product-image.css'
 
@@ -89,7 +90,7 @@ const ProductImage = props => {
                                                 onClick={() => deleteHandler(el.id, 1)}
                                             >Удалить</TransparentButton>
                                         </div>
-                                        <img src={`https://urielt.by/${el.url}`} alt=""/>
+                                        <img src={`${SITE_URL}/${el.url}`} alt=""/>
                                     </div>
                                 </div>
                                 <div className="option-block">

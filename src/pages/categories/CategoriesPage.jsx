@@ -1,7 +1,5 @@
 import React from 'react'
-import { withRouter } from 'react-router-dom'
 import { connect } from 'react-redux'
-import { compose } from 'redux'
 
 import { clearUpdateObject } from "../../redux/objects/objectsActions";
 import HeadComponent from "../../components/head-component/HeadComponent";
@@ -45,7 +43,4 @@ const mapDispatchToProps = dispatch => ({
     clearUpdateObject: () => dispatch(clearUpdateObject())
 })
 
-export default compose(
-    withRouter,
-    connect(null, mapDispatchToProps)
-)(CategoriesPage)
+export default connect(null, mapDispatchToProps)(CategoriesPage)

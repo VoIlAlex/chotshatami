@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import {connect, useSelector} from 'react-redux'
-import {withRouter} from 'react-router-dom'
+import withRouter from '../../../utils/withRouter'
 import {compose} from 'redux'
 
 import {objectDeleteStartAsync, fetchObjectStartAsync, objectUpdateStartAsync, fetchObjectsStartAsync } from "../../../redux/objects/objectsActions";
@@ -10,6 +10,7 @@ import {ReactComponent as NoViewLogo} from '../../../asserts/no-view.svg'
 import {ReactComponent as EditLogo} from '../../../asserts/edit.svg'
 import {ReactComponent as DeleteLogo} from '../../../asserts/delete.svg'
 import {ReactComponent as ViewLogo} from '../../../asserts/view.svg'
+import {SITE_URL} from "../../../config";
 import GlobalHook from "../../global-loader/GlobalHook";
 import './table-body.css'
 
@@ -69,7 +70,7 @@ const TableBody = props => {
                         <td className="tbody-options">
                             <p title={'Редактировать'}><EditLogo className={'tbody-options__option'}
                                       onClick={() => fetchObjectStartAsync(token, el.id, () => {
-                                          props.history.push({pathname:'/add_object', state: {update: true}})
+                                          props.history.push('/add_object', {update: true})
                                       })}
                             /></p>
                             {
@@ -98,7 +99,7 @@ const TableBody = props => {
                             /></p>
                             <p title={'Смотреть на сайте'}>
                                 <ShareLogo className={'tbody-options__option'}
-                                            onClick={() => {window.open(`http://urielt.by/${el.uri}`)}}
+                                            onClick={() => {window.open(`${SITE_URL}/${el.uri}`)}}
                             /></p>
                         </td>
                     </tr>

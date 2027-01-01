@@ -1,7 +1,7 @@
 import React from 'react'
 
 import TransparentButton from "../transparent-button/TransparentButton";
-import { withRouter } from 'react-router-dom'
+import withRouter from '../../utils/withRouter'
 import './head-component.css'
 
 const HeadComponent = props => {

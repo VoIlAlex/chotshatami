@@ -1,0 +1,54 @@
+# The entrypoint of the image fills in ${API_UPSTREAM} and ${NGINX_LOCAL_RESOLVERS} when the container starts.
+
+# Behind another proxy that ends TLS, keep what it said about the scheme.
+map $http_x_forwarded_proto $forwarded_proto {
+    default $http_x_forwarded_proto;
+    ''      $scheme;
+}
+
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    # The port in here is not the one visitors use.
+    absolute_redirect off;
+    # Images of the objects are uploaded through this server.
+    client_max_body_size 50m;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/css text/javascript application/javascript application/json image/svg+xml;
+
+    # The address of the API is a variable in proxy_pass, so it is looked up per request: the site starts and keeps
+    # working while the API is down, and finds it again after it got a new address.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+    # Without API_UPSTREAM nginx stops here: unknown "api_upstream" variable.
+    set $upstream ${API_UPSTREAM};
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location /api/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $forwarded_proto;
+        proxy_pass $upstream;
+    }
+
+    # File names contain a hash of the content.
+    location /static/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri /index.html;
+    }
+}
