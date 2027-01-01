@@ -314,5 +314,4 @@ const mapStateToProps = state => ({
 export default compose(
     connect(mapStateToProps),
     withRouter
-)
-(RentCommercial)
+)(RentCommercial)
