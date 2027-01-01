@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {BrowserRouter as Router, Switch, Route, Redirect} from 'react-router-dom'
+import {BrowserRouter as Router, Routes, Route, Navigate} from 'react-router'
 import {connect} from 'react-redux'
 
 import AddObjectPage from "./pages/add-object-page/AddObjectPage";
@@ -16,42 +16,36 @@ const App = props => {
         <div className="app">
             <Router>
                 {
-                    !localStorage.getItem('access_token') ? <Switch>
-                        <Route
-                            path={'/login'}
-                            component={SignInPage}
-                        />
-                        <Route
-                            path={'/reset_password'}
-                            component={ResetPasswordPage}
-                        />
-                        <Redirect to="/login"/>
-                    </Switch> : <>
+                    !localStorage.getItem('access_token') ? <Routes>
+                        <Route path={'/login/*'} element={<SignInPage/>}/>
+                        <Route path={'/reset_password/*'} element={<ResetPasswordPage/>}/>
+                        <Route path="*" element={<Navigate to="/login" replace/>}/>
+                    </Routes> : <>
                         <ShowAside show={showAside} setShow={setShowAside}/>
-                        <Switch>
+                        <Routes>
                             <Route
-                                path={'/add_object'}
-                                render={() => <AddObjectPage
+                                path={'/add_object/*'}
+                                element={<AddObjectPage
                                     width={showAside ? '80%' : '100%'}
                                     margin={showAside ? '0 0 5vh 18vw' : '0 0 5vh 7vw'}
                                 />}
                             />
                             <Route
-                                path={'/all_objects'}
-                                render={() => <AllObjectPage
+                                path={'/all_objects/*'}
+                                element={<AllObjectPage
                                     width={showAside ? '80%' : '90%'}
                                     margin={showAside ? '0 0 5vh 18vw' : '0 0 5vh 7vw'}
                                 />}
                             />
                             <Route
-                                path={'/categories'}
-                                render={() => <CategoriesPage
+                                path={'/categories/*'}
+                                element={<CategoriesPage
                                     width={showAside ? '80%' : '90%'}
                                     margin={showAside ? '0 0 5vh 18vw' : '0 0 5vh 7vw'}
                                 />}
                             />
-                            <Redirect to="/all_objects"/>
-                        </Switch>
+                            <Route path="*" element={<Navigate to="/all_objects" replace/>}/>
+                        </Routes>
                     </>
                 }
             </Router>

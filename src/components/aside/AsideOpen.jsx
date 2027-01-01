@@ -1,5 +1,5 @@
 import React from 'react'
-import {NavLink, useHistory} from "react-router-dom";
+import {NavLink, useNavigate} from 'react-router'
 
 import TransparentButton from "../transparent-button/TransparentButton";
 import AsideButton from "../aside-button/AsideButton";
@@ -14,12 +14,12 @@ import {SITE_URL} from "../../config";
 import './aside-open.css'
 
 const AsideOpen = props => {
-    const history = useHistory()
+    const navigate = useNavigate()
     const {location, show, setShow} = props
     return (
         <aside className={`${show ? 'open-slide-in-right' : 'open-slide-in-left'} full-menu`}>
             <p><MenuClose className={'menu-btn'} onClick={() => setShow(!show)}/>
-                <Logo className={'logo-aside'} onClick={() => history.push('/all_objects')}/>
+                <Logo className={'logo-aside'} onClick={() => navigate('/all_objects')}/>
             </p>
             <TransparentButton margin={'0 0 42px 0'} onClick={() => {
                 window.open(`${SITE_URL}/`)
@@ -38,10 +38,7 @@ const AsideOpen = props => {
                         <AddCircleWhite className={'option-btn'}/> :
                         <AddCircleBlack className={'option-btn'}/>
                 }
-                <NavLink to={{
-                    pathname: '/categories',
-                    new: true
-                }}>Добавить объект</NavLink>
+                <NavLink to={'/categories'}>Добавить объект</NavLink>
             </AsideButton>
         </aside>
     )

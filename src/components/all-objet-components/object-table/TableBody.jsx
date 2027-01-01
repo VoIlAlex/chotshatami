@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import {connect, useSelector} from 'react-redux'
-import {withRouter} from 'react-router-dom'
+import withRouter from '../../../utils/withRouter'
 import {compose} from 'redux'
 
 import {objectDeleteStartAsync, fetchObjectStartAsync, objectUpdateStartAsync, fetchObjectsStartAsync } from "../../../redux/objects/objectsActions";
@@ -70,7 +70,7 @@ const TableBody = props => {
                         <td className="tbody-options">
                             <p title={'Редактировать'}><EditLogo className={'tbody-options__option'}
                                       onClick={() => fetchObjectStartAsync(token, el.id, () => {
-                                          props.history.push({pathname:'/add_object', state: {update: true}})
+                                          props.history.push('/add_object', {update: true})
                                       })}
                             /></p>
                             {

@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import { connect } from 'react-redux'
 import { compose } from 'redux'
-import { withRouter} from 'react-router-dom'
+import withRouter from '../../utils/withRouter'
 
 import HeadComponent from "../head-component/HeadComponent";
 import Select from "../select/Select";
